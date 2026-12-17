@@ -1,0 +1,19 @@
+@base = http://localhost:5000/api
+@userId = your-user-id
+@orderId = your-order-id
+
+GET {{base}}/products
+###
+GET {{base}}/categories
+###
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "customer@example.com",
+  "password": "YourPassword123"
+}
+###
+GET {{base}}/users/{{userId}}/orders
+###
+GET {{base}}/orders/{{orderId}}/tracking

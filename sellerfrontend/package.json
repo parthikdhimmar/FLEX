@@ -1,0 +1,18 @@
+{
+    "name":  "flex-seller-studio",
+    "version":  "1.0.0",
+    "private":  true,
+    "scripts":  {
+        "dev": "node node_modules/next/dist/bin/next dev --port 3001 --webpack",
+                    "build":  "node node_modules/next/dist/bin/next build",
+                    "start":  "node node_modules/next/dist/bin/next start"
+                },
+    "dependencies":  {
+                         "next":  "16.2.10",
+                         "react":  "19.2.7",
+                         "react-dom":  "19.2.7"
+                     },
+    "overrides":  {
+                      "postcss":  "8.5.10"
+                  }
+}

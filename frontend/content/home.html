@@ -1,0 +1,543 @@
+<style>
+  /* =========================================================
+   FINAL SIDEBAR LAYER FIX
+========================================================= */
+
+  .drawer-overlay {
+    display: block !important;
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 9998 !important;
+
+    background: rgba(15, 17, 18, 0.24);
+    backdrop-filter: blur(4px);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+      opacity 0.35s ease,
+      visibility 0.35s ease;
+  }
+
+  body.menu-open .drawer-overlay {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+
+  .mobile-drawer {
+    display: flex !important;
+    z-index: 9999 !important;
+
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: none;
+
+    transform: translateX(calc(-100% - 45px));
+  }
+
+  body.menu-open .mobile-drawer {
+    pointer-events: auto !important;
+    transform: translateX(0) !important;
+  }
+
+  /* =========================================================
+   PERFECT CUT-STYLE LIMITS! FONT
+========================================================= */
+
+  .workout-word {
+    position: relative;
+
+    display: inline-flex;
+    align-items: baseline;
+
+    margin-left: 0.1em;
+
+    font-family:
+      "Arial Narrow", "Roboto Condensed", "Helvetica Neue Condensed",
+      "Helvetica Neue", Arial, sans-serif;
+
+    font-style: normal;
+    font-weight: 400;
+    letter-spacing: -0.07em;
+    white-space: nowrap;
+
+    transform: scaleX(0.93);
+    transform-origin: left center;
+  }
+
+  .workout-word__main,
+  .workout-word__out {
+    position: relative;
+    z-index: 2;
+
+    display: inline-flex;
+    align-items: baseline;
+
+    font: inherit;
+    line-height: inherit;
+  }
+
+  .workout-word .out-letter {
+    position: relative;
+    top: auto;
+    left: auto;
+
+    display: inline-block;
+
+    margin: 0;
+    font: inherit;
+    letter-spacing: inherit;
+  }
+
+  /* Two horizontal slices across LIMITS! */
+  .workout-word::before,
+  .workout-word::after {
+    content: "";
+
+    position: absolute;
+    z-index: 5;
+
+    left: -1%;
+    width: 103%;
+    height: 2px;
+
+    background: #dcebed;
+    pointer-events: none;
+  }
+
+  .workout-word::before {
+    top: 39%;
+  }
+
+  .workout-word::after {
+    top: 65%;
+  }
+</style>
+
+<div aria-hidden="true" class="site-loader">
+  <div class="site-loader__word">FLEX</div>
+  <div class="site-loader__track"><span></span></div>
+</div>
+<header class="site-header" id="siteHeader">
+  <nav aria-label="Primary navigation" class="nav nav--left">
+    <button
+      aria-expanded="false"
+      aria-label="Open side menu"
+      class="desktop-menu"
+      data-menu-toggle
+      type="button"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <a href="/" class="nav-link active">HOME</a>
+    <a href="/men" class="nav-link">MEN</a>
+    <a href="/women" class="nav-link">WOMEN</a>
+    <a href="/categories" class="nav-link">CATEGORIES</a>
+  </nav>
+  <a aria-label="FLEX home" class="brand-notch" href="#top">
+    <img
+      alt="FLEX"
+      class="brand-logo-image"
+      src="/assets/images/flex-logo.png"
+    />
+  </a>
+  <nav aria-label="Secondary navigation" class="nav nav--right">
+    <a
+      class="nav-search-link"
+      href="/shop?search=1"
+      aria-label="Search products"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="m20 20-3.5-3.5"></path>
+      </svg>
+      <span>Search</span>
+    </a>
+    <a href="/new-arrivals">Trending</a>
+    <a href="/collections">Collections</a>
+    <a href="/login">Sign in</a>
+    <a aria-label="Open shopping bag" class="bag-button" href="/cart">
+      <span>Bag</span><b data-cart-count="">0</b>
+    </a>
+  </nav>
+  <button
+    aria-expanded="false"
+    aria-label="Open menu"
+    class="mobile-menu"
+    data-menu-toggle
+    type="button"
+  >
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+</header>
+
+<div aria-hidden="true" class="drawer-overlay" data-menu-toggle></div>
+
+<aside aria-hidden="true" class="mobile-drawer">
+  <div class="drawer-brand">
+    <div class="drawer-brand__logo">F</div>
+
+    <div class="drawer-brand__text">
+      <strong>FLEX</strong>
+      <span>Performance wear</span>
+    </div>
+
+    <button
+      aria-label="Close menu"
+      class="drawer-close"
+      data-menu-toggle
+      type="button"
+    >
+      ×
+    </button>
+  </div>
+
+  <div class="drawer-section">
+    <p class="drawer-label">Explore</p>
+    <nav class="drawer-nav">
+      <a class="drawer-link" href="/new-arrivals" style="--i: 1"
+        ><span class="drawer-link__icon">＋</span><span>New Arrivals</span></a
+      >
+      <a class="drawer-link" href="/shop" style="--i: 2"
+        ><span class="drawer-link__icon">▣</span><span>Shop All</span></a
+      >
+    </nav>
+  </div>
+
+  <div class="drawer-section">
+    <p class="drawer-label">My Account</p>
+    <nav class="drawer-nav">
+      <a class="drawer-link" href="/profile" style="--i: 3"
+        ><span class="drawer-link__icon">●</span><span>My Profile</span></a
+      >
+      <a class="drawer-link" href="/orders" style="--i: 4"
+        ><span class="drawer-link__icon">□</span><span>My Orders</span></a
+      >
+      <a class="drawer-link" href="/favorites" style="--i: 5"
+        ><span class="drawer-link__icon">♡</span><span>Favorites</span></a
+      >
+      <a class="drawer-link" href="/saved-addresses" style="--i: 7"
+        ><span class="drawer-link__icon">⌖</span><span>Saved Addresses</span></a
+      >
+      <a class="drawer-link" href="/settings" style="--i: 8"
+        ><span class="drawer-link__icon">⚙</span><span>Settings</span></a
+      >
+      <a class="drawer-link" href="/login" style="--i: 9"
+        ><span class="drawer-link__icon">→</span><span>Sign Out</span></a
+      >
+    </nav>
+  </div>
+
+  <div class="drawer-section">
+    <p class="drawer-label">Help</p>
+    <nav class="drawer-nav">
+      <a class="drawer-link" href="/contact-support" style="--i: 10"
+        ><span class="drawer-link__icon">☎</span><span>Contact Support</span></a
+      >
+      <a class="drawer-link" href="/about" style="--i: 11"
+        ><span class="drawer-link__icon">ⓘ</span><span>About FLEX</span></a
+      >
+    </nav>
+  </div>
+</aside>
+<main id="top">
+  <section aria-labelledby="heroTitle" class="hero fullscreen-section">
+    <div aria-hidden="true" class="hero__rays">
+      <i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+    <div class="hero__copy">
+      <div class="hero__heading" id="heroTitle">
+        <div class="line-mask line-mask--1">
+          <span>DRESS BOLD</span>
+        </div>
+
+        <div class="line-mask line-mask--2">
+          <span>FOR EVERY SEASON</span>
+        </div>
+
+        <div class="line-mask line-mask--3">
+          <span>
+            MADE FOR EVERY
+            <em class="workout-word">
+              <span class="workout-word__main">MOM</span>
+
+              <span aria-hidden="true" class="workout-word__out">
+                <span class="out-letter out-letter--i">E</span>
+                <span class="out-letter out-letter--t">N</span>
+                <span class="out-letter out-letter--s">T</span>
+                <span class="out-letter out-letter--bang">!</span>
+              </span>
+            </em>
+          </span>
+        </div>
+      </div>
+
+      <p class="hero__subtitle">
+        Made for everyday movement.<br />
+        Designed for modern life.
+      </p>
+
+      <div class="hero__actions">
+        <a class="pill pill--dark" href="#new-arrivals">
+          Shop now <span aria-hidden="true">→</span>
+        </a>
+
+        <a class="pill pill--light" href="#collections"> Explore all </a>
+      </div>
+      <!-- HERO BENEFITS -->
+      <div class="hero-benefits">
+        <div class="hero-benefit">
+          <span class="hero-benefit__icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 8h10c3 0 3-4 0-4-1.4 0-2.3.8-2.5 2" />
+              <path d="M3 12h15c3 0 3-4 0-4-1.4 0-2.3.8-2.5 2" />
+              <path d="M3 16h10c3 0 3 4 0 4-1.4 0-2.3-.8-2.5-2" />
+            </svg>
+          </span>
+
+          <div>
+            <strong>BREATHABLE</strong>
+            <small>Stay cool.</small>
+          </div>
+        </div>
+
+        <div class="hero-benefit">
+          <span class="hero-benefit__icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M19.5 4.5C12 5 7 9.5 6 17c5.5 0 10-4.5 13.5-12.5Z" />
+              <path d="M5 20c3-5 6.5-8 11-10.5" />
+            </svg>
+          </span>
+
+          <div>
+            <strong>LIGHTWEIGHT</strong>
+            <small>Move freely.</small>
+          </div>
+        </div>
+
+        <div class="hero-benefit">
+          <span class="hero-benefit__icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 3 19 6v5c0 4.8-2.9 8-7 10-4.1-2-7-5.2-7-10V6l7-3Z" />
+            </svg>
+          </span>
+
+          <div>
+            <strong>PREMIUM QUALITY</strong>
+            <small>Built to last.</small>
+          </div>
+        </div>
+
+        <div class="hero-benefit">
+          <span class="hero-benefit__icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7"></path>
+              <path d="M3 4v5h5"></path>
+              <path d="M21 12a9 9 0 0 0-3-6.7"></path>
+            </svg>
+          </span>
+
+          <div>
+            <strong>EASY RETURNS</strong>
+            <small>30-day return policy.</small>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div aria-label="FLEX athlete image slider" class="hero-model">
+      <img
+        alt="FLEX athlete wearing a black performance jacket"
+        class="hero-model__slide hero-model__base is-active"
+        data-hero-image="0"
+        src="/assets/images/dash1.png"
+      />
+      <img
+        alt="FLEX athlete back view in a black performance jacket"
+        class="hero-model__slide"
+        data-hero-image="1"
+        src="/assets/images/dash2.png"
+      />
+      <img
+        alt="FLEX athlete angled view in a black performance jacket"
+        class="hero-model__slide"
+        data-hero-image="2"
+        src="/assets/images/dash3.png"
+      />
+      <img
+        alt="FLEX athlete front view in a black performance jacket"
+        class="hero-model__slide"
+        data-hero-image="3"
+        src="/assets/images/dash4.png"
+      />
+      <div aria-hidden="true" class="hero-model__slices"></div>
+    </div>
+
+    <aside aria-label="Choose hero style" class="hero-selector">
+      <div class="hero-selector__count">
+        <strong data-hero-current="">01</strong><span>/ 04</span>
+      </div>
+      <div class="hero-selector__body">
+        <div aria-hidden="true" class="hero-selector__rail">
+          <i class="is-active"></i><i></i><i></i><i></i>
+        </div>
+        <div class="hero-selector__thumbs">
+          <button
+            aria-label="Show first jacket view"
+            aria-pressed="true"
+            class="hero-selector__thumb is-active"
+            data-hero-slide="0"
+            type="button"
+          >
+            <img alt="" src="/assets/images/dash1.png" />
+          </button>
+          <button
+            aria-label="Show second jacket view"
+            aria-pressed="false"
+            class="hero-selector__thumb"
+            data-hero-slide="1"
+            type="button"
+          >
+            <img alt="" src="/assets/images/dash2.png" />
+          </button>
+          <button
+            aria-label="Show third jacket view"
+            aria-pressed="false"
+            class="hero-selector__thumb"
+            data-hero-slide="2"
+            type="button"
+          >
+            <img alt="" src="/assets/images/dash3.png" />
+          </button>
+          <button
+            aria-label="Show fourth jacket view"
+            aria-pressed="false"
+            class="hero-selector__thumb"
+            data-hero-slide="3"
+            type="button"
+          >
+            <img alt="" src="/assets/images/dash4.png" />
+          </button>
+        </div>
+      </div>
+    </aside>
+  </section>
+  <!-- RECENTLY VIEWED AND API CATEGORIES RENDER BEFORE PRODUCTS -->
+  <div id="homeDynamicSectionsRoot"></div>
+  <section
+    aria-labelledby="dropTitle"
+    class="drop-section premium-grey"
+    id="new-arrivals"
+  >
+    <div class="drop-section__intro">
+      <div>
+        <span class="section-kicker reveal-up">New arrivals</span>
+        <h2 class="reveal-up" id="dropTitle">SHOP THE DROP</h2>
+        <p class="reveal-up">
+          Twelve performance pieces designed for movement, comfort and every
+          season.
+        </p>
+      </div>
+      <a class="outline-pill reveal-up" href="/shop"
+        >View all new arrivals <span>→</span></a
+      >
+    </div>
+    <!-- API PRODUCT CARDS RENDER HERE -->
+    <div id="homeProductGridRoot"></div>
+    <div aria-label="Shopping benefits" class="service-strip reveal-up">
+      <div>
+        <b>◉</b
+        ><span
+          ><strong>Performance first</strong
+          ><small>Engineered for movement</small></span
+        >
+      </div>
+      <div>
+        <b>◇</b
+        ><span
+          ><strong>Premium materials</strong
+          ><small>Built to last, made to move</small></span
+        >
+      </div>
+      <div>
+        <b>▣</b
+        ><span
+          ><strong>Free shipping</strong
+          ><small>On orders above ₹3,000</small></span
+        >
+      </div>
+      <div>
+        <b>↻</b
+        ><span
+          ><strong>Easy returns</strong
+          ><small>30-day return policy</small></span
+        >
+      </div>
+    </div>
+  </section>
+
+  <footer class="store-footer" id="footer">
+    <div>
+      <h2>FLEX</h2>
+      <p>
+        Modern clothing built for every season, every style and every moment.
+      </p>
+      <div class="social-row">
+        <span>◎</span>
+        <span>f</span>
+        <span>♪</span>
+        <span>▶</span>
+      </div>
+    </div>
+
+    <div>
+      <h4>SHOP</h4>
+      <a href="/shop">All Products</a>
+      <a href="/men">Men</a>
+      <a href="/women">Women</a>
+      <a href="/categories">Categories</a>
+    </div>
+
+    <div>
+      <h4>HELP</h4>
+      <a href="/contact-support">Contact Support</a>
+      <a href="/orders">Track Order</a>
+      <a href="/return-request">Returns</a>
+      <a href="/about">About FLEX</a>
+    </div>
+
+    <div>
+      <h4>STAY IN THE LOOP</h4>
+      <p>New drops, offers and style updates.</p>
+      <div class="newsletter">
+        <input placeholder="Enter your email" />
+        <button type="button">→</button>
+      </div>
+    </div>
+
+    <div class="footer-bottom">© 2026 FLEX. All rights reserved.</div>
+  </footer>
+</main>
+<aside aria-hidden="true" class="cart-drawer">
+  <div class="cart-drawer__head">
+    <h2>Your bag</h2>
+    <button aria-label="Close shopping bag" data-close-cart="" type="button">
+      ×
+    </button>
+  </div>
+  <div class="cart-items" data-cart-items="">
+    <p class="empty-cart">Your bag is currently empty.</p>
+  </div>
+  <div class="cart-drawer__foot">
+    <div><span>Total</span><strong data-cart-total="">₹0</strong></div>
+    <button data-checkout type="button">Checkout</button>
+  </div>
+</aside>
+<div aria-hidden="true" class="page-overlay" data-close-cart=""></div>
+<div aria-live="polite" class="toast" role="status">Added to your bag</div>

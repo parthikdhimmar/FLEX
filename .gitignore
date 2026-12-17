@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+.env*
+.DS_Store
+npm-debug.log*
+bin/
+obj/
+.codex-build/
+.build-*/
+.next-dev.*.log
+.tmp-*
+*.db-shm
+*.db-wal
+*.db
