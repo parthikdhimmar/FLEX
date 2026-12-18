@@ -113,13 +113,10 @@ builder.Services.AddSwaggerGen(options =>
 });
 
 var configuredConnectionString = builder.Configuration.GetConnectionString("DefaultConnection")
-    ?? "Data Source=flex-store.db";
-var connectionString = configuredConnectionString.Equals("Data Source=flex-store.db", StringComparison.OrdinalIgnoreCase)
-    ? $"Data Source={Path.Combine(builder.Environment.ContentRootPath, "flex-store.db")}"
-    : configuredConnectionString;
+    ?? throw new InvalidOperationException("ConnectionStrings:DefaultConnection is missing. Configure it via environment variable or appsettings.");
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
-    options.UseSqlite(connectionString));
+    options.UseNpgsql(configuredConnectionString));
 
 builder.Services.AddCors(options =>
 {
@@ -141,6 +138,8 @@ builder.Services.AddCors(options =>
     });
 });
 
+builder.Services.AddHttpClient();
+builder.Services.AddScoped<SupabaseStorageService>();
 builder.Services.AddScoped<JwtService>();
 builder.Services.AddScoped<RefreshTokenService>();
 
@@ -184,14 +183,10 @@ app.MapControllers();
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
-    await db.Database.EnsureCreatedAsync();
-
-    // ADD NEW TABLES WITHOUT REPLACING THE EXISTING DATABASE
-    await DatabaseUpgrade.ApplyAsync(db);
+    await db.Database.MigrateAsync();
 
     await DemoOrderCleanup.RemoveAsync(db);
     await DefaultAddressCleanup.RemoveAsync(db);
-
 }
 
 app.MapGet("/", (IHostEnvironment environment) => environment.IsDevelopment()

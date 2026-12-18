@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
 const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "";
 
 export async function GET(request) {
   const targetUrl = request.nextUrl.searchParams.get("url");
@@ -11,9 +12,12 @@ export async function GET(request) {
 
   try {
     const target = new URL(targetUrl);
-    const allowedOrigin = new URL(apiBaseUrl).origin;
+    const allowedOrigins = [new URL(apiBaseUrl).origin];
+    if (supabaseUrl) {
+      allowedOrigins.push(new URL(supabaseUrl).origin);
+    }
 
-    if (!['http:', 'https:'].includes(target.protocol) || target.origin !== allowedOrigin) {
+    if (!['http:', 'https:'].includes(target.protocol) || !allowedOrigins.includes(target.origin)) {
       return NextResponse.json({ message: "Image source is not allowed." }, { status: 403 });
     }
 

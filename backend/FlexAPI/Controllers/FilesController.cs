@@ -1,3 +1,4 @@
+using FlexAPI.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -6,7 +7,7 @@ namespace FlexAPI.Controllers;
 [ApiController]
 [Route("api/files")]
 [Authorize]
-public class FilesController(IWebHostEnvironment environment) : ControllerBase
+public class FilesController(SupabaseStorageService storage) : ControllerBase
 {
     private static readonly string[] AllowedExtensions = [".jpg", ".jpeg", ".png", ".webp"];
 
@@ -21,13 +22,7 @@ public class FilesController(IWebHostEnvironment environment) : ControllerBase
         if (!AllowedExtensions.Contains(extension)) return BadRequest(new { message = "Only JPG, PNG and WEBP images are allowed." });
         if (!await HasValidImageSignature(file, extension)) return BadRequest(new { message = "The selected file is not a valid image." });
 
-        var uploads = Path.Combine(environment.WebRootPath ?? Path.Combine(environment.ContentRootPath, "wwwroot"), "uploads");
-        Directory.CreateDirectory(uploads);
-        var fileName = $"{Guid.NewGuid():N}{extension}";
-        var fullPath = Path.Combine(uploads, fileName);
-        await using var stream = System.IO.File.Create(fullPath);
-        await file.CopyToAsync(stream);
-        var url = $"{Request.Scheme}://{Request.Host}/uploads/{fileName}";
+        var (fileName, url) = await storage.UploadImageAsync(file);
         return Ok(new { fileName, url });
     }
 

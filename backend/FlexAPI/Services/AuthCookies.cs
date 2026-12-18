@@ -13,7 +13,7 @@ public static class AuthCookies
         {
             HttpOnly = true,
             Secure = secure,
-            SameSite = SameSiteMode.Lax,
+            SameSite = secure ? SameSiteMode.None : SameSiteMode.Lax,
             Path = path,
             MaxAge = lifetime
         });
