@@ -114,9 +114,9 @@ export const metadata = {
   description:
     "FLEX modern clothing store — products, categories, favorites, orders, tracking, returns and account management powered by ASP.NET Core Web API.",
   icons: {
-    icon: "/favicon.svg",
-    shortcut: "/favicon.svg",
-    apple: "/favicon.svg",
+    icon: "/icon.png",
+    shortcut: "/icon.png",
+    apple: "/icon.png",
   },
 };
 
@@ -139,7 +139,7 @@ export default function RootLayout({ children }) {
       className={`${jost.variable} ${sora.variable} ${anton.variable} ${logoFont.variable} ${dmSerif.variable} ${limelight.variable} ${roboto.variable} ${crimsonText.variable} ${ibmPlexSerif.variable} ${stixTwoText.variable} ${playfairDisplay.variable} ${merriweather.variable}`}
     >
       <head>
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="icon" href="/icon.png" type="image/png" />
         <script
           dangerouslySetInnerHTML={{
             __html: `

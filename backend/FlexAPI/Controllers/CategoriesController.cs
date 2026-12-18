@@ -1,6 +1,7 @@
 using FlexAPI.Data;
 using FlexAPI.DTOs;
 using FlexAPI.Models;
+using FlexAPI.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -9,7 +10,7 @@ namespace FlexAPI.Controllers;
 
 [ApiController]
 [Route("api/categories")]
-public class CategoriesController(ApplicationDbContext db, IWebHostEnvironment environment) : ControllerBase
+public class CategoriesController(ApplicationDbContext db, SupabaseStorageService storage) : ControllerBase
 {
     private const long MaxImageSize = 5 * 1024 * 1024;
     private static readonly string[] AllowedImageExtensions = [".jpg", ".jpeg", ".png", ".webp"];
@@ -74,15 +75,7 @@ await db.Categories
             throw new InvalidOperationException("Only JPG, PNG and WEBP images are allowed.");
         }
 
-        var uploads = Path.Combine(environment.WebRootPath ?? Path.Combine(environment.ContentRootPath, "wwwroot"), "uploads");
-        Directory.CreateDirectory(uploads);
-
-        var fileName = $"{Guid.NewGuid():N}{extension}";
-        var fullPath = Path.Combine(uploads, fileName);
-
-        await using var stream = System.IO.File.Create(fullPath);
-        await file.CopyToAsync(stream);
-
-        return $"{Request.Scheme}://{Request.Host}/uploads/{fileName}";
+        var (_, url) = await storage.UploadImageAsync(file);
+        return url;
     }
 }
